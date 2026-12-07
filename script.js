@@ -37,11 +37,13 @@ function filterProducts() {
     const query = searchInput.value.trim().toLowerCase();
     const cards = document.querySelectorAll('.product-card');
     const noResults = document.getElementById('no-search-results');
+    const status = document.getElementById('search-status');
+    const clearBtn = document.getElementById('search-clear');
     let visibleCount = 0;
 
     cards.forEach(card => {
         const text = (card.innerText + ' ' + (card.dataset.search || '')).toLowerCase();
-        if (text.includes(query)) {
+        if (query === '' || text.includes(query)) {
             card.style.display = 'flex';
             visibleCount++;
         } else {
@@ -49,9 +51,30 @@ function filterProducts() {
         }
     });
 
-    if (noResults) {
-        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    const isEmpty = query === '';
+    if (noResults) noResults.style.display = (!isEmpty && visibleCount === 0) ? 'block' : 'none';
+    if (clearBtn) clearBtn.hidden = isEmpty;
+    if (status) status.textContent = (isEmpty || visibleCount === 0) ? '' : 'نتائج البحث: ' + visibleCount;
+}
+
+// Enter يوديكِ لنتائج البحث، وEscape يمسح البحث
+function handleSearchKey(event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        const target = document.getElementById('products');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        event.target.blur();
+    } else if (event.key === 'Escape') {
+        clearSearch();
     }
+}
+
+function clearSearch() {
+    const input = document.getElementById('top-search-input');
+    if (!input) return;
+    input.value = '';
+    filterProducts();
+    input.focus();
 }
 
 // 2. دالة اختبار البشرة والشعر وتوليد التركيبة المخصصة
@@ -286,6 +309,9 @@ function getAutoReplyAnswer(questionText) {
     if (q.includes('دفع') || q.includes('فيزا') || q.includes('كاش') || q.includes('انستا') || q.includes('استلام')) {
         return 'متاح الدفع عند الاستلام، فيزا/ماستركارد، محفظة كاش (فودافون/اتصالات)، وإنستا باي 💳⚡.';
     }
+    if (q.includes('بعد البيع') || q.includes('متابعة') || q.includes('حساسية') || q.includes('ضمان') || q.includes('استبدال')) {
+        return 'بنوفر متابعة بعد 14 يوماً، تعديل التركيبة عند الحاجة، معالجة أي تحسس، وتذكير بإعادة الملء (Refill) 🤝🌿.';
+    }
     return 'شكراً لتواصلك مع SKIN KITCHEN 🌿! تقدري تجربي اختبار التركيب في الصفحة أو تضغطي على زرار واتساب للتواصل المباشر.';
 }
 
@@ -342,21 +368,73 @@ function handleNewsletterSubmit(event) {
     input.value = '';
 }
 
-// 8. إظهار وإخفاء قسم من نحن عند الضغط عليه
-function toggleAboutUs(event) {
+// 8. قائمة التنقل على الموبايل (درج من اليمين)
+function toggleMenu() {
+    const drawer = document.getElementById('mobile-drawer');
+    if (!drawer) return;
+    if (drawer.classList.contains('open')) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+}
+
+function openMenu() {
+    const drawer = document.getElementById('mobile-drawer');
+    const overlay = document.getElementById('menu-overlay');
+    const btn = document.getElementById('menu-btn');
+    if (drawer) {
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+    }
+    if (overlay) overlay.classList.add('open');
+    if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', 'إغلاق قائمة التنقل');
+    }
+    document.body.classList.add('menu-open');
+}
+
+function closeMenu() {
+    const drawer = document.getElementById('mobile-drawer');
+    const overlay = document.getElementById('menu-overlay');
+    const btn = document.getElementById('menu-btn');
+    if (drawer) {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+    }
+    if (overlay) overlay.classList.remove('open');
+    if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'فتح قائمة التنقل');
+    }
+    document.body.classList.remove('menu-open');
+}
+
+// فتح مساعد الرد التلقائي من رابط الأسئلة الشائعة
+function openAutoReply(event) {
     if (event) event.preventDefault();
-
-    const section = document.getElementById('about-us');
-    if (!section) return;
-
-    section.classList.toggle('show-about');
-
-    if (section.classList.contains('show-about')) {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const widget = document.getElementById('auto-reply-widget');
+    if (widget && !widget.classList.contains('open')) {
+        widget.classList.add('open');
     }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     saveAndRenderCart();
     togglePaymentDetails();
+    filterProducts();
+
+    // أي رابط داخل الدرج يقفل القائمة بعد ما ينقلك للقسم
+    document.querySelectorAll('#mobile-drawer .drawer-links a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) closeMenu();
+    });
 });

@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SKIN KITCHEN | مطبخ البشرة - أول Customized Skincare Bar في مصر</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="SKIN KITCHEN - مطبخ البشرة: أول Customized Skincare Bar في مصر. سيرومات طبيعية تُركّب أمامك من 5 مكونات خام، مع نظام إعادة ملء Refill، وتوصيل لكل المحافظات.">
+    <meta name="theme-color" content="#4A6B53">
+    <link rel="canonical" href="https://hussain2202.github.io/kk/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%234A6B53'/%3E%3Cpath%20d='M46%2014C28%2016%2016%2028%2016%2044c0%202%200%204%201%206%208-2%2015-7%2020-14%205-7%208-15%209-22z'%20fill='%23FAF7F2'/%3E%3Cpath%20d='M17%2050c8-10%2016-16%2026-22'%20stroke='%23C98E4C'%20stroke-width='3'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SKIN KITCHEN">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:url" content="https://hussain2202.github.io/kk/">
+    <meta property="og:title" content="SKIN KITCHEN | مطبخ البشرة - سيروم طبيعي يُركّب أمامك">
+    <meta property="og:description" content="سيرومات طبيعية طازجة من 5 مكونات خام تُركّب أمامك، مع نظام إعادة ملء Refill وتوصيل لكل المحافظات. أول Customized Skincare Bar في مصر.">
+    <meta property="og:image" content="https://hussain2202.github.io/kk/M.jpeg">
+    <meta property="og:image:alt" content="تركيب سيروم SKIN KITCHEN أمام العميلة">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SKIN KITCHEN | مطبخ البشرة - سيروم طبيعي يُركّب أمامك">
+    <meta name="twitter:description" content="سيرومات طبيعية طازجة من 5 مكونات خام تُركّب أمامك، مع نظام إعادة تدوير العبوات Refill.">
+    <meta name="twitter:image" content="https://hussain2202.github.io/kk/M.jpeg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +28,7 @@
     <!-- الهيدر المتجاوب مع خانة البحث السريع -->
     <header class="navbar">
         <div class="container nav-content">
-            <a href="#" onclick="location.reload()" class="logo">
+            <a href="#hero" class="logo" aria-label="SKIN KITCHEN - الصفحة الرئيسية">
                 <span class="logo-icon">🌿</span>
                 <div>
                     <h1>SKIN KITCHEN</h1>
@@ -26,22 +42,48 @@
                 <a href="#products">المنتجات</a>
                 <a href="#before-after">قبل وبعد</a>
                 <a href="#delivery-info">التوصيل</a>
-                <a href="#about-us" onclick="toggleAboutUs(event)">من نحن</a>
+                <a href="#about-us">من نحن</a>
                 <a href="#reviews">آراء العملاء</a>
             </nav>
 
             <!-- سيرش من فوق -->
             <div class="top-search-box">
-                <input type="text" id="top-search-input" onkeyup="filterProducts()" placeholder="🔍 ابحثي عن سيروم أو مكون...">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="text" id="top-search-input" onkeyup="filterProducts()" onkeydown="handleSearchKey(event)" placeholder="ابحثي عن سيروم أو مكون..." aria-label="ابحثي عن منتج أو مكون" enterkeyhint="search">
+                <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" aria-label="مسح البحث" hidden>&times;</button>
             </div>
 
             <div class="nav-actions">
-                <button class="cart-btn" onclick="toggleCart()">
+                <button class="cart-btn" onclick="toggleCart()" aria-label="سلة المشتريات">
                     🛒 <span id="cart-count">0</span>
+                </button>
+                <button class="menu-btn" id="menu-btn" type="button" onclick="toggleMenu()" aria-expanded="false" aria-controls="mobile-drawer" aria-label="فتح قائمة التنقل">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
                 </button>
             </div>
         </div>
     </header>
+
+    <!-- طبقة تعتيم ودرج قائمة الموبايل -->
+    <div id="menu-overlay" class="menu-overlay" onclick="closeMenu()"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="قائمة التنقل">
+        <div class="drawer-head">
+            <span class="drawer-title">SKIN KITCHEN</span>
+            <button class="drawer-close" type="button" onclick="closeMenu()" aria-label="إغلاق القائمة">&times;</button>
+        </div>
+        <nav class="drawer-links">
+            <a href="#hero">الرئيسية</a>
+            <a href="#custom-bar">صمّم سيرومك</a>
+            <a href="#products">المنتجات</a>
+            <a href="#before-after">قبل وبعد</a>
+            <a href="#delivery-info">التوصيل</a>
+            <a href="#after-sales">ما بعد البيع</a>
+            <a href="#about-us">من نحن</a>
+            <a href="#reviews">آراء العملاء</a>
+        </nav>
+    </aside>
 
     <!-- القسم الرئيسي (Hero Section) مع فيديو تركيب المنتج وبديل الصورة M.jpeg -->
     <section id="hero" class="hero">
@@ -130,6 +172,8 @@
                 <p>تركيبات مدروسة من 5 مكونات طبيعية خام</p>
             </div>
 
+            <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+
             <div class="products-grid">
                 <!-- المنتج 1 -->
                 <div class="product-card" data-search="حبوب دهنية مختلطة شجرة الشاي نياسيناميد صبار">
@@ -171,9 +215,9 @@
                 </div>
 
                 <!-- المنتج 4: SS بصورة ss.jpeg -->
-                <div class="product-card" data-search="ss شعر تساقط هيشان روزماري أرجان جوجوبا بيوتين">
-                    <div class="card-badge">سيروم تغذية وإصلاح الشعر</div>
-                    <img src="ss.jpeg" alt="سيروم تغذية وإصلاح الشعر" class="product-thumb" onerror="this.src='https://via.placeholder.com/300x180?text=ss.jpeg'">
+                <div class="product-card" data-search="سيروم تغذية وإصلاح الشعر شعر تساقط هيشان روزماري أرجان جوجوبا بيوتين">
+                    <div class="card-badge">سيروم الشعر </div>
+                    <img src="ss.jpeg" alt="سيروم  تغذية وإصلاح الشعر" class="product-thumb" onerror="this.src='https://via.placeholder.com/300x180?text=ss.jpeg'">
                     <h3>سيروم تغذية وإصلاح الشعر</h3>
                     <p class="ingredients"><strong>المكونات:</strong> زيت إكليل الجبل (روزماري) + زيت أرجان + زيت جوجوبا + بيوتين + فيتامين E</p>
                     <p class="benefit">يقلل التساقط والهيشان ويعطي لمعاناً ونعومة فائقة للشعر.</p>
@@ -183,7 +227,10 @@
                     </div>
                 </div>
             </div>
-            <p id="no-search-results" class="no-results" style="display: none;">لا توجد منتجات مطابقة لبحثك حالياً 🌿</p>
+            <div id="no-search-results" class="no-results" style="display: none;">
+                <p>لا توجد منتجات مطابقة لبحثك حالياً 🌿</p>
+                <button type="button" class="btn-outline" onclick="clearSearch()">مسح البحث وعرض كل المنتجات</button>
+            </div>
         </div>
     </section>
 
@@ -244,6 +291,46 @@
         </div>
     </section>
 
+<!-- قسم خدمات ما بعد البيع -->
+    <section id="after-sales" class="after-sales-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>🤝 خدمات ما بعد البيع في SKIN KITCHEN</h2>
+                <p>رحلتك معانا مش بتخلص باستلام الطلب.. إحنا معاكي خطوة بخطوة لضمان أفضل نتيجة</p>
+            </div>
+
+            <div class="after-sales-grid">
+                <div class="after-sales-card">
+                    <div class="after-sales-icon">🩺</div>
+                    <h3>متابعة النتائج بعد 14 يوماً</h3>
+                    <p>بنتابع معاكي تطور بشرتك أو شعرك بعد أسبوعين من الاستخدام، وبنعدل التركيبة لو احتجنا نرفع أو نقلل مكون معين.</p>
+                    <span class="after-sales-tag">متابعة مجانية</span>
+                </div>
+
+                <div class="after-sales-card">
+                    <div class="after-sales-icon">🛡️</div>
+                    <h3>ضمان راحة البشرة والتحسس</h3>
+                    <p>لو حصل أي تحسس أو عدم راحة من تركيبة معينة، بنراجع المكونات فوراً ونوفر لكِ تعديل أو بديل مناسب بدون تعقيد.</p>
+                    <span class="after-sales-tag">أمان وشفافية</span>
+                </div>
+
+                <div class="after-sales-card">
+                    <div class="after-sales-icon">♻️</div>
+                    <h3>تذكير إعادة الملء (Refill)</h3>
+                    <p>بنذكرك لما عبوتك الـ 30 مل تقرب تخلص عشان تعيدي ملئها بنفس التركيبة أو بتركيبة جديدة بسعر مخفض.</p>
+                    <span class="after-sales-tag">توفير وصديق للبيئة</span>
+                </div>
+
+                <div class="after-sales-card">
+                    <div class="after-sales-icon">💬</div>
+                    <h3>دعم سريع ومتابعة الطلبات</h3>
+                    <p>رد فوري على استفسارات الاستخدام، مواعيد التوصيل والشحن للمحافظات، أو الاستلام من SKIN KITCHEN Bar.</p>
+                    <span class="after-sales-tag">دعم مستمر</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- قسم نظام إعادة الملء (Refill) -->
     <section id="refill" class="refill-section">
         <div class="container refill-box">
@@ -258,7 +345,7 @@
     <section id="about-us" class="about-section">
         <div class="container">
             <div class="section-header">
-                <span class="badge">جامعة جنوب الوادي • كلية التجارة • قسم نظم معلومات الأعمال</span>
+                <span class="badge">المعهد العالي لنظم التجارة الإلكترونية </span>
                 <h2>من نحن - فريق مشروع SKIN KITCHEN 🎓</h2>
                 <p>مشروع ريادة أعمال • <strong>رقم المجموعة: 114</strong> • العام الجامعي 2025 - 2026</p>
             </div>
@@ -354,27 +441,19 @@
                     <li>📞 01000000000</li>
                     <li>💬 <a href="https://wa.me/201000000000" target="_blank">WhatsApp</a></li>
                     <li>✉️ skinkitchen.eg@gmail.com</li>
-                    <li>📱 فودافون كاش: 01000000000</li>
-                </ul>
-            </div>
 
-            <div class="footer-col">
-                <h4>تابعنا</h4>
-                <ul class="footer-links">
-                    <li>🎵 <a href="#reviews">TikTok</a></li>
-                    <li>📸 <a href="#products">Instagram</a></li>
-                    <li>📘 <a href="#about-us" onclick="toggleAboutUs(event)">Facebook</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
                 <h4>روابط سريعة</h4>
                 <ul class="footer-links">
-                    <li><a href="#about-us" onclick="toggleAboutUs(event)">من نحن</a></li>
-                    <li><a href="#custom-bar">الأسئلة الشائعة</a></li>
-                    <li><a href="#refill">نظام Refill وسياسة الخصوصية</a></li>
-                    <li><a href="#delivery-info">الشروط والأحكام</a></li>
-                    <li><a href="#cart-sidebar" onclick="toggleCart(); return false;">تتبع الطلب</a></li>
+                    <li><a href="#about-us">من نحن</a></li>
+                    <li><a href="#after-sales">خدمات ما بعد البيع</a></li>
+                    <li><a href="#auto-reply-widget" onclick="openAutoReply(event)">الأسئلة الشائعة</a></li>
+                    <li><a href="#refill">نظام Refill ♻️</a></li>
+                    <li><a href="#delivery-info">التوصيل والشحن</a></li>
+                    <li><a href="#reviews">آراء العملاء</a></li>
                 </ul>
             </div>
 
@@ -417,11 +496,11 @@
 
     <!-- زرار فتح الرد التلقائي + زرار واتساب الأخضر العائم -->
     <div class="floating-actions">
-        <button onclick="toggleAutoReply()" class="bot-float-btn" title="رد تلقائي فوري">
+        <button onclick="toggleAutoReply()" class="bot-float-btn" type="button" title="رد تلقائي فوري" aria-label="فتح مساعد الرد التلقائي">
             🤖 <span>رد تلقائي</span>
         </button>
 
-        <a href="https://wa.me/201000000000?text=أهلاً%20SKIN%20KITCHEN%20🌿%20حابب%20أطلب%20سيروم%20مخصص" target="_blank" class="whatsapp-float" title="اطلب عبر واتساب">
+        <a href="https://wa.me/201000000000?text=أهلاً%20SKIN%20KITCHEN%20🌿%20حابب%20أطلب%20سيروم%20مخصص" target="_blank" class="whatsapp-float" title="اطلب عبر واتساب" aria-label="اطلب عبر واتساب">
             <svg viewBox="0 0 32 32" width="24" height="24" fill="white">
                 <path d="M16 2C8.28 2 2 8.28 2 16c0 2.47.65 4.88 1.88 7L2 30l7.2-1.85C11.24 29.36 13.6 30 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm7.6 19.78c-.32.9-1.86 1.72-2.58 1.83-.68.1-1.54.15-2.48-.15-.57-.18-1.3-.43-2.24-.84-3.95-1.71-6.53-5.68-6.73-5.94-.2-.26-1.61-2.14-1.61-4.08s1.02-2.9 1.38-3.3c.36-.4.79-.5 1.05-.5.26 0 .53 0 .76.01.24.01.57-.09.89.68.32.79 1.11 2.71 1.21 2.91.1.2.16.43.03.69-.13.26-.2.43-.4.66-.2.23-.42.51-.6.69-.2.2-.41.41-.18.81.23.4 1.03 1.7 2.21 2.75 1.52 1.35 2.8 1.77 3.2 1.97.4.2.63.17.86-.1.23-.26 1-1.16 1.26-1.56.26-.4.53-.33.89-.2.36.13 2.31 1.09 2.71 1.29.4.2.66.3.76.46.1.16.1.93-.22 1.83z"/>
             </svg>

@@ -7,7 +7,9 @@
     --text-dark: #2C2C2C;
     --text-muted: #666666;
     --border-light: #E8E2D9;
-    --whatsapp-green: #25D366;
+    --whatsapp-green: #0F7A40;
+    --gold-deep: #8F5A20;
+    --action-bar-h: 66px;
 }
 
 * {
@@ -57,7 +59,7 @@ body {
 
 .logo-icon { font-size: 1.8rem; }
 .logo h1 { font-size: 1.2rem; font-weight: 800; line-height: 1.1; }
-.logo span { font-size: 0.8rem; color: var(--warm-gold); font-weight: 600; }
+.logo span { font-size: 0.8rem; color: var(--gold-deep); font-weight: 600; }
 
 .nav-links {
     display: flex;
@@ -115,9 +117,9 @@ body {
 .btn-primary:hover { background: var(--sage-dark); }
 
 .btn-secondary {
-    background: var(--warm-gold);
+    background: var(--gold-deep);
     color: #fff;
-    padding: 9px 16px;
+    padding: 10px 16px;
     border: none;
     border-radius: 8px;
     font-weight: 700;
@@ -195,7 +197,7 @@ body {
     margin-top: 8px;
     font-size: 1.25rem;
     font-weight: 800;
-    color: var(--warm-gold);
+    color: var(--gold-deep);
 }
 
 /* مختبر تركيب السيروم */
@@ -249,7 +251,7 @@ body {
     padding-top: 12px;
     border-top: 1px solid var(--border-light);
 }
-.res-price { font-size: 1.25rem; font-weight: 800; color: var(--warm-gold); }
+.res-price { font-size: 1.25rem; font-weight: 800; color: var(--gold-deep); }
 
 /* المنتجات */
 .products-section { padding: 55px 0; }
@@ -271,7 +273,7 @@ body {
 
 .card-badge {
     background: #F4EFE6;
-    color: var(--warm-gold);
+    color: var(--gold-deep);
     padding: 4px 12px;
     border-radius: 15px;
     font-size: 0.8rem;
@@ -333,7 +335,7 @@ body {
 }
 .ba-label { padding: 5px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
 .before-tag { background: #FDECEA; color: #C0392B; }
-.after-tag { background: #E8F8F5; color: #1E8449; }
+.after-tag { background: #E8F8F5; color: #146B3A; }
 
 /* طرق التوصيل */
 .delivery-section {
@@ -393,9 +395,9 @@ body {
 .refill-box h2 { color: var(--sage-dark); margin-bottom: 10px; }
 .refill-box p { max-width: 700px; margin: 0 auto 18px auto; }
 
-/* من نحن (مخفي افتراضياً ويظهر عند الضغط على "من نحن") */
+/* من نحن (ظاهر دايماً، واللينك بينقلك للقسم) */
 .about-section {
-    display: none;
+    display: block;
     padding: 55px 0;
     background: var(--bg-white);
 }
@@ -607,7 +609,7 @@ body {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr repeat(3, 1fr) 1.3fr;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr;
     gap: 25px;
     align-items: start;
     text-align: right;
@@ -687,10 +689,10 @@ body {
 }
 
 .newsletter-form button {
-    background: var(--warm-gold);
+    background: var(--gold-deep);
     color: #fff;
     border: none;
-    padding: 8px 14px;
+    padding: 8px 16px;
     border-radius: 6px;
     font-weight: 700;
     cursor: pointer;
@@ -723,4 +725,144 @@ body {
     .hero-grid { grid-template-columns: 1fr; }
     .nav-links { display: none; }
     .top-search-box input { width: 150px; }
+}
+
+.after-sales-section {
+    padding: 55px 0;
+    background: var(--bg-white);
+}
+
+.after-sales-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.after-sales-card {
+    background: var(--bg-cream);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.after-sales-icon {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+}
+
+.after-sales-card h3 {
+    color: var(--sage-dark);
+    margin-bottom: 8px;
+    font-size: 1.08rem;
+}
+
+.after-sales-card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+}
+
+.after-sales-tag {
+    display: inline-block;
+    align-self: center;
+    background: #E9EFEA;
+    color: var(--sage-green);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+/* ============================================================
+   تحديثات ديسمبر 2026: أهداف لمس 44px، قائمة الموبايل،
+   شريط الأزرار السفلي، والبحث في الهيدر
+   ============================================================ */
+
+/* 1) أهداف اللمس */
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.cart-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+.btn-primary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.btn-outline { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.btn-secondary { min-height: 44px; }
+.footer-links li { display: flex; align-items: center; min-height: 44px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.newsletter-form input { min-height: 44px; }
+.newsletter-form button { min-height: 44px; }
+.close-cart, .bot-close, .close-modal { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.quick-replies button { min-height: 40px; }
+
+/* 2) البحث في الهيدر: أيقونة حقيقية بدل الإيموجي داخل النص */
+.top-search-box { position: relative; display: flex; align-items: center; }
+.top-search-box input { width: 230px; min-height: 44px; padding: 8px 40px 8px 38px; }
+.search-icon { position: absolute; inset-inline-end: 12px; width: 18px; height: 18px; color: #6F6F6F; pointer-events: none; }
+.search-clear { position: absolute; inset-inline-start: 6px; width: 32px; height: 32px; border: none; border-radius: 50%; background: transparent; color: #555; font-size: 20px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.search-clear[hidden] { display: none; }
+.search-status { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px; }
+.search-status:empty { display: none; }
+.no-results .btn-outline { margin-top: 12px; }
+
+/* 3) زر القائمة ودرج التنقل */
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--border-light); border-radius: 12px; background: var(--bg-cream); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.menu-bar { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--sage-dark); }
+.menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10000; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; }
+.menu-overlay.open { opacity: 1; visibility: visible; }
+.mobile-drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(320px, 86vw); background: var(--bg-white); z-index: 10001; box-shadow: -8px 0 30px rgba(0,0,0,0.18); display: flex; flex-direction: column; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); transform: translateX(105%); visibility: hidden; transition: transform 0.28s ease, visibility 0.28s ease; }
+.mobile-drawer.open { transform: none; visibility: visible; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
+.drawer-title { font-weight: 800; color: var(--sage-green); letter-spacing: 0.5px; }
+.drawer-close { width: 44px; height: 44px; border: none; background: none; font-size: 26px; line-height: 1; color: var(--text-dark); cursor: pointer; }
+.drawer-links { display: flex; flex-direction: column; overflow-y: auto; padding-top: 6px; }
+.drawer-links a { display: flex; align-items: center; min-height: 48px; padding: 0 8px; color: var(--text-dark); text-decoration: none; font-weight: 700; border-bottom: 1px solid var(--border-light); }
+.drawer-links a:active { background: var(--bg-cream); }
+body.menu-open { overflow: hidden; }
+
+/* 4) تمرير سلس ومساحة تحت الهيدر الثابت */
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 96px; }
+
+/* 5) الموبايل: هيدر من صفين + شريط أزرار سفلي محسوب */
+@media (max-width: 900px) {
+    .navbar { padding: 10px 0; }
+    .nav-content { flex-wrap: wrap; row-gap: 10px; }
+    .logo { order: 1; }
+    .logo h1 { font-size: 1.05rem; }
+    .nav-actions { order: 2; margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
+    .menu-btn { display: flex; }
+    .top-search-box { order: 3; flex: 1 0 100%; }
+    .top-search-box input { width: 100%; font-size: 0.9rem; }
+    section { scroll-margin-top: 132px; }
+
+    body { padding-bottom: calc(var(--action-bar-h) + env(safe-area-inset-bottom)); }
+    .floating-actions {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: row;
+        gap: 10px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(250, 247, 242, 0.97);
+        border-top: 1px solid var(--border-light);
+        box-shadow: 0 -6px 18px rgba(0,0,0,0.07);
+    }
+    .floating-actions .bot-float-btn,
+    .floating-actions .whatsapp-float { flex: 1 1 0; justify-content: center; min-height: 46px; padding: 10px 8px; font-size: 0.9rem; }
+    .auto-reply-widget {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+        bottom: calc(var(--action-bar-h) + 12px + env(safe-area-inset-bottom));
+    }
+    .bot-messages { max-height: 40vh; }
+}
+
+@media (max-width: 480px) {
+    .logo-icon { font-size: 1.5rem; }
+    .logo h1 { font-size: 1rem; }
+    .floating-actions .bot-float-btn span,
+    .floating-actions .whatsapp-float span { font-size: 0.82rem; }
+    .footer-grid { grid-template-columns: 1fr; }
 }
