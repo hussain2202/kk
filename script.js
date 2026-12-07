@@ -420,6 +420,21 @@ function openAutoReply(event) {
     }
 }
 
+// قسم "من نحن": مخفي افتراضياً، وبيبان بس لما العميل يدوس على لينك "من نحن"
+function showAboutSection(event) {
+    const section = document.getElementById('about-us');
+    if (!section) return;
+    if (event) event.preventDefault();
+    section.classList.add('show-about');
+    if (typeof closeMenu === 'function') closeMenu();
+    requestAnimationFrame(() => {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if (window.history && history.replaceState) {
+        history.replaceState(null, '', '#about-us');
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     saveAndRenderCart();
     togglePaymentDetails();
@@ -429,6 +444,17 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#mobile-drawer .drawer-links a').forEach(link => {
         link.addEventListener('click', closeMenu);
     });
+
+    // أي لينك "من نحن" في الصفحة (القائمة، الدرج، الفوتر) يفتح القسم المخفي وينقلك له
+    document.querySelectorAll('a[href="#about-us"]').forEach(link => {
+        link.addEventListener('click', showAboutSection);
+    });
+
+    // لو الصفحة اتفتحت على #about-us مباشرة، القسم يبقى ظاهر
+    if (window.location.hash === '#about-us') {
+        const aboutSection = document.getElementById('about-us');
+        if (aboutSection) aboutSection.classList.add('show-about');
+    }
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeMenu();

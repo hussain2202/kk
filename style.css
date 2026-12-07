@@ -395,15 +395,25 @@ body {
 .refill-box h2 { color: var(--sage-dark); margin-bottom: 10px; }
 .refill-box p { max-width: 700px; margin: 0 auto 18px auto; }
 
-/* من نحن (ظاهر دايماً، واللينك بينقلك للقسم) */
+/* من نحن (مخفي افتراضياً، وبيبان بس لما تدوس على لينك "من نحن") */
 .about-section {
-    display: block;
+    display: none;
     padding: 55px 0;
     background: var(--bg-white);
 }
 
 .about-section.show-about {
     display: block;
+    animation: aboutReveal 0.35s ease both;
+}
+
+@keyframes aboutReveal {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-section.show-about { animation: none; }
 }
 
 .supervisor-wrapper { display: flex; justify-content: center; margin-bottom: 30px; }
@@ -865,4 +875,137 @@ section { scroll-margin-top: 96px; }
     .floating-actions .bot-float-btn span,
     .floating-actions .whatsapp-float span { font-size: 0.82rem; }
     .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== مقدمة المشروع (أعلى الصفحة) ===== */
+.project-intro {
+    padding: 18px 0 4px;
+    background: var(--bg-cream);
+}
+
+.intro-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--warm-gold);
+    border-radius: 22px;
+    padding: 32px 34px 28px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.04);
+}
+
+.intro-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.2;
+}
+
+.intro-title-en {
+    font-size: 2.15rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--sage-dark);
+}
+
+.intro-title-ar {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--gold-deep);
+}
+
+.intro-lead {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-dark);
+    font-size: 1.02rem;
+    line-height: 1.95;
+    max-width: 78ch;
+}
+
+.intro-why {
+    margin-top: 20px;
+}
+
+.intro-why h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.12rem;
+    color: var(--sage-green);
+    margin-bottom: 8px;
+}
+
+.intro-why h3::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--warm-gold);
+    flex: 0 0 auto;
+}
+
+.intro-why p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.9;
+    max-width: 82ch;
+}
+
+.intro-why .intro-solution {
+    margin-top: 8px;
+    color: var(--sage-dark);
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .project-intro { padding: 14px 0 2px; }
+    .intro-card { padding: 16px 15px 14px; border-radius: 14px; }
+    .intro-title { gap: 2px; }
+    .intro-title-en { font-size: 1.4rem; letter-spacing: 0.5px; }
+    .intro-title-ar { font-size: 1.02rem; }
+    .intro-lead { margin-top: 9px; padding-top: 9px; font-size: 0.9rem; line-height: 1.72; }
+    .intro-why { margin-top: 10px; }
+    .intro-why h3 { font-size: 0.96rem; margin-bottom: 4px; }
+    .intro-why h3::before { height: 15px; width: 5px; }
+    .intro-why p { font-size: 0.88rem; line-height: 1.68; }
+    .intro-why .intro-solution { margin-top: 5px; }
+}
+
+@media (max-width: 480px) {
+    .intro-title-en { font-size: 1.28rem; }
+    .intro-title-ar { font-size: 0.98rem; }
+}
+
+/* ===== غلاف المشروع (صورة فوق كارت المقدمة) ===== */
+.intro-cover {
+    max-width: 520px;
+    margin: 0 auto 16px auto;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.04);
+    background: var(--bg-white);
+    line-height: 0;
+}
+
+.intro-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 900px) {
+    .intro-cover {
+        max-width: 480px;
+        margin: 0 auto 14px auto;
+        border-radius: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .intro-cover {
+        max-width: none;
+        margin: 0 0 12px 0;
+        border-radius: 14px;
+    }
 }
